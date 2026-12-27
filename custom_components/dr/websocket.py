@@ -53,6 +53,7 @@ def ws_channels(
                 {
                     "id": channel.id,
                     "slug": channel.slug,
+                    "aliases": channel.aliases,
                     "title": channel.title,
                     "logo": channel.logo,
                     "stream_url": channel.stream_url,

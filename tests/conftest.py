@@ -10,6 +10,8 @@ import pytest
 
 from custom_components.dr.const import API_BASE, FALLBACK_CHANNELS, RADIO_API_URL
 
+DR1, DR2 = list(FALLBACK_CHANNELS)[:2]
+
 pytest_plugins = "pytest_homeassistant_custom_component"
 
 
@@ -52,7 +54,7 @@ def schedule_payload() -> list[dict[str, Any]]:
 
     return [
         {
-            "channelId": "20875",
+            "channelId": DR1,
             "schedules": [
                 entry("Old show", timedelta(hours=-2), timedelta(minutes=-10)),
                 entry("TV Avisen", timedelta(minutes=-10), timedelta(minutes=20)),
@@ -60,7 +62,7 @@ def schedule_payload() -> list[dict[str, Any]]:
             ],
         },
         {
-            "channelId": "20876",
+            "channelId": DR2,
             "schedules": [
                 entry("Deadline", timedelta(minutes=-5), timedelta(minutes=25))
             ],

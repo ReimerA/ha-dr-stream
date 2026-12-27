@@ -28,7 +28,7 @@ from custom_components.dr.const import (
     RADIO_API_URL,
 )
 
-from .conftest import channel_payload, radio_payload, schedule_payload
+from .conftest import DR1, DR2, channel_payload, radio_payload, schedule_payload
 
 
 async def _setup(hass: HomeAssistant) -> MockConfigEntry:
@@ -69,8 +69,15 @@ async def test_channels_websocket(
 
     assert list(channels) == [c["title"] for c in FALLBACK_CHANNELS.values()]
     dr1 = channels["DR1"]
-    assert dr1["stream_url"] == FALLBACK_CHANNELS["20875"]["stream_url"]
+    assert dr1["stream_url"] == FALLBACK_CHANNELS[DR1]["stream_url"]
     assert dr1["slug"] == "dr1"
+    # Cards may still be set up with DR's old ids.
+    assert dr1["aliases"] == ["20875"]
+    # Without "intersect" DR leaves out the programme on air.
+    schedule_url = next(
+        url for _, url, *_ in mock_dr_api.mock_calls if url.path.endswith("/schedules")
+    )
+    assert schedule_url.query["intersect"] == "true"
     assert dr1["now"]["title"] == "TV Avisen"
     assert dr1["next"]["title"] == "Aftenshowet"
     assert "Width=640&Height=360" in dr1["now"]["image"]
@@ -115,7 +122,7 @@ async def test_dr_down_uses_fallback_and_raises_issue(
 
     # Streams still work from the built-in channel list.
     channels = await _channels(hass, hass_ws_client)
-    assert channels["DR1"]["stream_url"] == FALLBACK_CHANNELS["20875"]["stream_url"]
+    assert channels["DR1"]["stream_url"] == FALLBACK_CHANNELS[DR1]["stream_url"]
     assert channels["DR1"]["now"] is None
 
     issues = ir.async_get(hass)
@@ -172,7 +179,7 @@ async def test_media_source_tv(hass: HomeAssistant, mock_dr_api) -> None:
         resolved = await async_resolve_media(
             hass, f"media-source://{DOMAIN}/{media_id}", None
         )
-        assert resolved.url == FALLBACK_CHANNELS["20876"]["stream_url"]
+        assert resolved.url == FALLBACK_CHANNELS[DR2]["stream_url"]
         assert resolved.mime_type == "application/x-mpegURL"
 
 
