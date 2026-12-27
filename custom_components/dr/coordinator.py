@@ -151,7 +151,9 @@ class DRTVCoordinator(DataUpdateCoordinator[DRTVData]):
             if isinstance(result, Channel):
                 # DR's API has no stable short name; keep our own.
                 self._channels[channel_id] = replace(
-                    result, slug=FALLBACK_CHANNELS[channel_id]["slug"]
+                    result,
+                    slug=FALLBACK_CHANNELS[channel_id]["slug"],
+                    aliases=FALLBACK_CHANNELS[channel_id]["aliases"],
                 )
                 ok += 1
             else:

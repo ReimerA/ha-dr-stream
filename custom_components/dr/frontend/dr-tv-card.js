@@ -101,7 +101,10 @@ class DrTvCard extends HTMLElement {
       const wanted = String(this._config.channel ?? "").toLowerCase();
       const match = this._channels.find(
         (c) =>
-          c.slug === wanted || c.id === wanted || c.title.toLowerCase() === wanted
+          c.slug === wanted ||
+          c.id === wanted ||
+          c.title.toLowerCase() === wanted ||
+          c.aliases?.includes(wanted)
       );
       this._selectedId = (match ?? this._channels[0]).id;
       if (this._config.autoplay) this._play(true);

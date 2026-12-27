@@ -29,6 +29,7 @@ class Channel:
     stream_url_subtitles: str | None = None
     logo: str | None = None
     slug: str = ""  # readable id for media-source links, e.g. "dr1"
+    aliases: tuple[str, ...] = ()  # earlier ids/names, lower case
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,6 +129,9 @@ class DRTVClient:
                 "hour": str(start.hour),
                 "duration": str(hours),
                 "channels": ",".join(channel_ids),
+                # Without this DR leaves out programmes that cross the edge of
+                # the window, such as the one on air now.
+                "intersect": "true",
             },
         )
         result: dict[str, list[Programme]] = {}

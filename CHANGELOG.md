@@ -5,11 +5,20 @@ Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-27
+
+### Fixed
+- Programme info (now and next) is back. DR moved DRTV to a new API with new
+  channel ids on 26 December 2026, and the old one stopped getting schedules.
+  Cards set up with the old ids or "TVA Live" still work.
+
 ### Changed
 - Reverted 0.5.1's radio fix, which did not work. DR's radio API now asks for
   an API key on some of its servers and rejects many requests, whatever the
   client. When that happens the built-in station list is used, so radio keeps
   playing.
+- TVA Live is now called DRTV, as DR has renamed it. Its link is still
+  `media-source://dr/tv/tva`.
 
 ## [0.5.1] - 2026-11-23
 

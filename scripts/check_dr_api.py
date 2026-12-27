@@ -92,8 +92,9 @@ async def main() -> tuple[list[str], list[str]]:
             print(f"ok  TV    {channel.title}")
 
         try:
+            now = datetime.now(UTC)
             schedules = await client.async_get_schedules(
-                list(FALLBACK_CHANNELS), datetime.now(UTC), 4
+                list(FALLBACK_CHANNELS), now, 4
             )
         except Exception as err:  # noqa: BLE001
             problems.append(f"TV schedule: {err}")
@@ -101,6 +102,10 @@ async def main() -> tuple[list[str], list[str]]:
             with_programmes = [cid for cid, p in schedules.items() if p]
             if not with_programmes:
                 problems.append("TV schedule: no programmes for any channel")
+            elif not any(
+                p.start <= now < p.end for ps in schedules.values() for p in ps
+            ):
+                problems.append("TV schedule: no channel has a programme on air")
             print(f"ok  TV    schedule for {len(with_programmes)} channels")
 
         try:

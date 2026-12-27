@@ -1,7 +1,7 @@
 # DR TV & Radio for Home Assistant
 
 A custom integration for watching DR's live TV channels (DR1, DR2,
-DR Ramasjang, TVA Live, DRTV Ekstra) and listening to DR's radio stations
+DR Ramasjang, DRTV, DRTV Ekstra) and listening to DR's radio stations
 (P1, P2, P3, P4 and P5 with all their regions, P6, P8 and more) in Home
 Assistant, without scripts, helpers or YAML.
 
@@ -74,7 +74,7 @@ data:
 | DR1 | `media-source://dr/tv/dr1` |
 | DR2 | `media-source://dr/tv/dr2` |
 | DR Ramasjang | `media-source://dr/tv/ramasjang` |
-| TVA Live | `media-source://dr/tv/tva` |
+| DRTV (formerly TVA Live) | `media-source://dr/tv/tva` |
 | DRTV Ekstra | `media-source://dr/tv/drtv-ekstra` |
 
 Radio stations use DR's own short names: `p1`, `p2`, `p3`, `p6beat`, `p8jazz`,
@@ -100,7 +100,7 @@ Version 0.5.0 renamed the integration's internal name from `dr_tv` to `dr`
 
 | File | Role |
 |---|---|
-| `api.py` | Talks to DR's TV API (`production-cdn.dr-massive.com`) and radio API (`api.dr.dk/radio/v4/channels`). No Home Assistant code, so it's easy to test on its own. |
+| `api.py` | Talks to DR's TV API (`api.drtv-platform.dr.dk`) and radio API (`api.dr.dk/radio/v4/channels`). No Home Assistant code, so it's easy to test on its own. |
 | `coordinator.py` | A `DataUpdateCoordinator`: fetches the TV schedule every 5 minutes and TV channels and radio stations every 6 hours, keeps the last data on errors, and raises or clears the repair issue. |
 | `websocket.py` | The `dr/channels` websocket command the card uses: channels, now, next and stream URLs. |
 | `frontend/dr-tv-card.js` | The card: plain JavaScript, no build step. It plays video with hls.js, or natively on Safari and iOS. |
