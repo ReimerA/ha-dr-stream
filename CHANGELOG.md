@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-27
+
 ### Fixed
 - Programme info (now and next) is back. DR moved DRTV to a new API with new
   channel ids on 26 December 2026, and the old one stopped getting schedules.
